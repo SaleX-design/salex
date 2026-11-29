@@ -524,6 +524,38 @@ textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(
 
 /* กล่องข้อมูลสินค้า */
 .pbx{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel2)}
+/* 🖼 Infographic สคริปต์ขาย */
+.igHero{border-radius:18px;padding:22px 24px;margin:10px 0;background:linear-gradient(135deg,#1c1b33,#27264a);color:#fff;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.igHero .eb{color:#f0b90b;font-weight:800;letter-spacing:.5px;font-size:calc(13px*var(--fz,1))}
+.igHero h2{margin:6px 0 8px;font-size:calc(34px*var(--fz,1));line-height:1.15;color:#fff}
+.igHero .sub{color:#c9c9e3;font-size:calc(15px*var(--fz,1));max-width:640px}
+.igPrice{background:#e0263f;border-radius:16px;padding:14px 22px;text-align:center;min-width:170px;box-shadow:0 8px 22px rgba(224,38,63,.35)}
+.igPrice b{display:block;font-size:calc(52px*var(--fz,1));line-height:1;color:#fff}.igPrice span{font-size:calc(14px*var(--fz,1));color:#ffe3e7}
+.igTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%;margin-top:6px}
+.igTiles div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center;font-size:calc(14px*var(--fz,1));color:#ddd}.igTiles b{display:block;color:#f0b90b;font-size:calc(17px*var(--fz,1));margin-bottom:2px}
+.igStep{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 4px;border-bottom:1px solid var(--line)}
+.igStep button{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--text);font-weight:700;cursor:pointer;padding:4px 6px;font-size:calc(14px*var(--fz,1))}
+.igStep i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--sc);color:#0D1117;font-weight:800}
+.igStep em{color:var(--muted);font-style:normal}
+.igSec{margin:22px 0 8px;scroll-margin-top:70px}
+.igSec h3{display:flex;align-items:baseline;gap:10px;font-size:calc(24px*var(--fz,1));margin:0 0 12px}.igSec h3 .no{color:var(--sc);font-size:calc(28px*var(--fz,1));font-weight:900}
+.igGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.igCard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.12);min-width:0}
+.igCard .ey{font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--muted);margin-bottom:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.igCard .bd{font-size:calc(17px*var(--fz,1));line-height:1.75;overflow-wrap:anywhere}
+.igCard .tl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.igPts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));margin-top:6px}
+.igPt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;font-size:calc(15px*var(--fz,1));line-height:1.6;overflow-wrap:anywhere}
+.igPt .n{display:block;color:var(--sc);font-weight:900;font-size:calc(22px*var(--fz,1));line-height:1;margin-bottom:6px}
+.igObj{padding:0;overflow:hidden}.igObj .oh{background:#1c1b33;color:#fff;padding:10px 14px;font-weight:800;font-size:calc(16px*var(--fz,1))}.igObj .bd,.igObj .tl,.igObj .mustbar,.igObj .ob{margin-left:14px;margin-right:14px}.igObj .ob{padding:12px 0 14px}
+.igVal{background:color-mix(in srgb,#f0b90b 10%,var(--panel));border-color:color-mix(in srgb,#f0b90b 35%,var(--line))}
+.igSecond{background:color-mix(in srgb,#ff6e9c 9%,var(--panel));border-color:color-mix(in srgb,#ff6e9c 40%,var(--line))}
+.igRc{border:2px solid color-mix(in srgb,#0ecb81 45%,var(--line))}
+.igRcBan{background:#e0263f;color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;font-weight:800;font-size:calc(17px*var(--fz,1))}
+.igRcBan .pg{background:#fff;color:#e0263f;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.igCk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;border:1px solid var(--line);margin:6px 0;cursor:pointer;background:var(--panel2);font-size:calc(16px*var(--fz,1));line-height:1.65}
+.igCk input{width:20px;height:20px;margin-top:3px;flex:0 0 auto;accent-color:#0ecb81}.igCk.ok{background:color-mix(in srgb,#0ecb81 12%,var(--panel2));border-color:color-mix(in srgb,#0ecb81 50%,var(--line))}.igCk.ok span{opacity:.75}
+.igCk .no{font-weight:900;color:#0ecb81;min-width:20px}
 .pbf{border-color:color-mix(in srgb,var(--up) 45%,var(--line));background:color-mix(in srgb,var(--up) 7%,var(--panel2))}
 .pbc{border-color:color-mix(in srgb,#40c4ff 45%,var(--line));background:color-mix(in srgb,#40c4ff 6%,var(--panel2))}
 .pbh{font-weight:800;font-size:calc(17px*var(--fz,1));margin-bottom:8px}
@@ -3805,6 +3837,45 @@ function typeModal(t){
    <div id="stE" class="err"></div><div class="mrow"><button class="btn primary" id="stGo">${edit?'บันทึก':'เพิ่ม'}</button><button class="btn" onclick="closeModal()">ยกเลิก</button></div>`);
   $('#stGo').onclick=async()=>{$('#stGo').disabled=true;try{const r=await api('scriptTypeSave',{id:t.id||'',name:$('#stN').value});closeModal();toast('✅ บันทึกชนิดสินค้าแล้ว');if(!edit&&r&&r.id){SC.prod=r.id;try{localStorage.setItem('sx_scprod',SC.prod)}catch(er){}}await ensureScripts(true);if(S.tab==='admin')render()}catch(e){$('#stE').textContent=e.message;$('#stGo').disabled=false}};
 }
+/* ===== 🖼 Infographic view (ข้อมูลเหมือนเดิมทุกตัวอักษร — เปลี่ยนแค่การจัดวาง) ===== */
+SC.ck=SC.ck||{};
+const scIG=()=>{try{return localStorage.getItem('sx_sc_ig')!=='0'}catch(e){return true}};
+function scPrice(pid){const n=scPName(pid),f=((SC.d||{}).info||{})[pid]||{},m=(n+' '+(f.features||'')).match(/(\d[\d,]*(?:\.\d+)?)\s*(?:บาท|baht|฿|บ\.)/i);return m?m[1]:''}
+function scIGHero(pid){
+  const f=((SC.d||{}).info||{})[pid]||{},pr=scPrice(pid),feats=scLines(f.features||'').map(scPlain).filter(x=>x.length<=60).slice(0,5);
+  const per=/(ปี|year)/i.test(scPName(pid)+' '+(f.features||''))?'บาท / ปี':/(เดือน|month)/i.test(scPName(pid)+' '+(f.features||''))?'บาท / เดือน':'บาท';
+  return `<div class="igHero"><div style="flex:1;min-width:min(100%,320px)"><div class="eb">SALES SCRIPT · ${esc(skillOf(pid)||'สคริปต์ขาย')}</div><h2>${esc(scPName(pid))}</h2>${f.features?`<div class="sub">${esc(scPlain(scLines(f.features)[0]||''))}</div>`:''}</div>
+   ${pr?`<div class="igPrice"><b>${esc(pr)}</b><span>${per}</span></div>`:''}
+   ${feats.length>1?`<div class="igTiles">${feats.map(t=>{const m=t.match(/^(.{1,18}?)[\s:：-]+(.+)$/);return m&&/\d/.test(m[1])?`<div><b>${esc(m[1])}</b>${esc(m[2])}</div>`:`<div><b>✓</b>${esc(t)}</div>`}).join('')}</div>`:''}</div>`}
+function scIGTools(x,adm){return `<div class="tl"><button class="btn sm" data-sccp="${esc(x.id)}">📋 คัดลอก</button>${adm?`<button class="btn sm" data-scedit="${esc(x.id)}">✏️</button><button class="btn sm" data-scdel="${esc(x.id)}">🗑</button>`:`<button class="btn sm" data-screp="${esc(x.id)}" title="ข้อความนี้ควรแก้ไข? แจ้งแอดมิน">🚩</button>`}</div>`}
+function scIGExtra(x,adm){const must=scMust(x.body);
+  return {must:must.length?`<div class="mustbar"><b>⚠️ ห้ามลืมแจ้งลูกค้า (${must.length})</b> · ${must.map(v=>esc(v)).join(' · ')}</div>`:'',
+    aud:x.audio?`<div style="margin:8px 0"><div class="hint" style="margin-bottom:4px">🎧 ฟังเสียงตัวอย่าง</div>${scAudio(x.audio)}</div>`:'',
+    alt:x.stage==='second'&&x.alt?scInfoCard(x.alt,adm,true)+`<button class="btn primary" data-scalt="${esc(x.alt)}" style="margin-top:6px">🎁 ไปเสนอ ${esc(scPName(x.alt))} แทน →</button>`:''}}
+function scIGBody(x){return scFmt(x.body).replace(/\n/g,'<br>')}
+function scIGCard(x,adm,cls){const e=scIGExtra(x,adm),gen=!x.product?' <span class="hint" style="border:1px solid var(--line);border-radius:999px;padding:0 8px">ทั่วไป</span>':'';
+  if(x.stage==='object')return `<div class="igCard igObj"><div class="oh">ลูกค้า: “${esc(scPlain(x.title).replace(/^ลูกค้า\s*[:：]\s*/,'').replace(/^[“"]|[”"]$/g,''))}”${gen}</div><div class="ob">${e.must}<div class="bd">${scIGBody(x)}</div>${e.aud}${scIGTools(x,adm)}</div></div>`;
+  const sp=scSplit(x.body);
+  if((x.stage==='benefit'||x.stage==='value')&&sp.items.length>=3)
+    return `<div class="igCard ${cls||''}" style="grid-column:1/-1"><div class="ey">${esc(x.title)}${gen}</div>${e.must}${sp.intro.length?`<div class="bd" style="margin-bottom:6px">${scFmt(sp.intro.join(' '))}</div>`:''}<div class="igPts">${sp.items.map((it,i)=>`<div class="igPt"><span class="n">${esc(it.n||String(i+1))}</span>${scFmt(it.t)}</div>`).join('')}</div>${e.aud}${scIGTools(x,adm)}</div>`;
+  return `<div class="igCard ${cls||''}"><div class="ey">${esc(x.title)}${gen}</div>${e.must}<div class="bd">${scIGBody(x)}</div>${e.aud}${e.alt}${scIGTools(x,adm)}</div>`}
+function scIGReconfirm(xs,adm){   // ทวนข้อมูลเป็นเช็กลิสต์ — ทุกบรรทัดยังอยู่ครบ ติ๊กได้ระหว่างคุย (ไม่บันทึกลงระบบ)
+  let tot=0,done=0;
+  const cards=xs.map(x=>{const e=scIGExtra(x,adm),sp=scSplit(x.body),items=sp.items.length?sp.items:[];
+    const rows=items.map((it,i)=>{const k=x.id+':'+i,ok=!!SC.ck[k];tot++;if(ok)done++;return `<label class="igCk ${ok?'ok':''}"><input type="checkbox" data-igck="${esc(k)}" ${ok?'checked':''}><span class="no">${esc(it.n||String(i+1))}</span><span>${scFmt(it.t)}</span></label>`}).join('');
+    return `<div class="igCard igRc"><div class="ey">✅ ${esc(x.title)}${!x.product?' <span class="hint" style="border:1px solid var(--line);border-radius:999px;padding:0 8px">ทั่วไป</span>':''}</div>${e.must}${sp.intro.length?`<div class="bd" style="margin-bottom:6px">${scFmt(sp.intro.join(' '))}</div>`:''}${rows||`<div class="bd">${scIGBody(x)}</div>`}${e.aud}${scIGTools(x,adm)}</div>`}).join('');
+  return `<div class="igRcBan"><span>🔒 Reconfirm — ทวนข้อมูลให้ครบทุกข้อก่อนวางสาย</span><span style="display:flex;gap:8px;align-items:center"><span class="pg" id="igRcPg">ทวนแล้ว ${done}/${tot}</span>${done?'<button class="btn sm" id="igRcClr" style="background:#fff;color:#e0263f">ล้าง</button>':''}</span></div><div class="igGrid">${cards}</div>`}
+function renderScriptIG(T,L,adm){
+  let h='';
+  if(SC.prod)h+=scIGHero(SC.prod)+scInfoCard(SC.prod,adm,false);
+  h+=`<div class="igStep">${T.stages.map((s,i)=>`<button data-scgo="${s.id}" style="--sc:${SCCOL[s.id]}"><i>${i+1}</i>${esc(s.name)}</button>${i<T.stages.length-1?'<em>›</em>':''}`).join('')}</div>`;
+  T.stages.forEach((s,i)=>{const xs=L.filter(x=>x.stage===s.id),col=SCCOL[s.id]||'#848e9c';
+    h+=`<div class="igSec" id="sc-${s.id}" style="--sc:${col}"><h3><span class="no">${String(i+1).padStart(2,'0')}</span>${s.e} ${esc(s.name)}</h3>`;
+    if(!xs.length)h+='<div class="hint">ยังไม่มีสคริปต์ในขั้นตอนนี้</div>';
+    else if(s.id==='reconfirm')h+=scIGReconfirm(xs,adm);
+    else h+=`<div class="igGrid">${xs.map(x=>scIGCard(x,adm,s.id==='value'?'igVal':s.id==='second'?'igSecond':'')).join('')}</div>`;
+    h+='</div>'});
+  return h}
 function renderScript(){
   const el=$('#scriptBody');if(!el)return;
   if(!SC.d){el.innerHTML=SC.err?`<div class="panel"><div class="err">${esc(SC.err)}</div></div>`:'<div class="panel"><div class="hint">กำลังโหลด…</div></div>';ensureScripts();return}
@@ -3816,15 +3887,21 @@ function renderScript(){
   let h='';
   if(T.needSetup)h+='<div class="panel"><div class="empty">⚠️ ยังไม่มีชีต Scripts — ให้แอดมินรันฟังก์ชัน <b>setup</b> ใน Apps Script หนึ่งครั้ง แล้วรีเฟรชหน้านี้</div></div>';
   if(!adm)h+=scrChipBox();
-  h+=`<div class="panel sec"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="scP" style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);font-size:calc(16px*var(--fz,1))"><option value="">— ทุกสินค้า (ทั่วไป) —</option>${scOpts(SC.prod)}</select><input id="scQ" type="search" placeholder="🔎 ค้นหาสคริปต์…" value="${esc(SC.q)}" style="flex:1;min-width:160px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--text)"><button class="btn" id="scHl" title="เปิด/ปิดการไฮไลต์ตัวเลขและคำสำคัญ">🖍 ไฮไลต์: ${document.body.classList.contains('nohl')?'ปิด':'เปิด'}</button>${adm?'<button class="btn primary" id="scAdd">➕ เพิ่มสคริปต์</button><button class="btn" id="scAddT">🏷 เพิ่มชนิดสินค้า</button><button class="btn" id="scAud" title="ตรวจคำผิด/คำเสี่ยง/ข้อเสนอแนะ แล้วแจ้งแอดมิน">🔍 ตรวจสคริปต์</button><button class="btn" id="scAuto" title="แก้คำผิด + ไฮไลต์ประโยคสำคัญให้ทุกสคริปต์ (ดูตัวอย่างก่อนยืนยัน)">🪄 จัดการอัตโนมัติ</button><button class="btn" id="scMust" title="หาประโยคเงื่อนไข (ผูกสัญญา ค่าปรับ ไม่รวม VAT ยกเลิก ฯลฯ) แล้วทำเป็นกล่อง ⚠️ ห้ามลืมแจ้งลูกค้า ให้ทุกสคริปต์">⚠️ ห้ามลืมแจ้ง อัตโนมัติ</button>':'<button class="btn" id="scSug" title="แจ้งข้อความที่ควรแก้ หรือเสนอสคริปต์ที่ควรเพิ่ม">💡 แจ้ง/เสนอสคริปต์</button>'}</div></div>`;
+  h+=`<div class="panel sec"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="scP" style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);font-size:calc(16px*var(--fz,1))"><option value="">— ทุกสินค้า (ทั่วไป) —</option>${scOpts(SC.prod)}</select><input id="scQ" type="search" placeholder="🔎 ค้นหาสคริปต์…" value="${esc(SC.q)}" style="flex:1;min-width:160px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--text)"><button class="btn" id="scIG" title="สลับรูปแบบการแสดงสคริปต์">${scIG()?'📄 แบบเดิม':'🖼 Infographic'}</button><button class="btn" id="scHl" title="เปิด/ปิดการไฮไลต์ตัวเลขและคำสำคัญ">🖍 ไฮไลต์: ${document.body.classList.contains('nohl')?'ปิด':'เปิด'}</button>${adm?'<button class="btn primary" id="scAdd">➕ เพิ่มสคริปต์</button><button class="btn" id="scAddT">🏷 เพิ่มชนิดสินค้า</button><button class="btn" id="scAud" title="ตรวจคำผิด/คำเสี่ยง/ข้อเสนอแนะ แล้วแจ้งแอดมิน">🔍 ตรวจสคริปต์</button><button class="btn" id="scAuto" title="แก้คำผิด + ไฮไลต์ประโยคสำคัญให้ทุกสคริปต์ (ดูตัวอย่างก่อนยืนยัน)">🪄 จัดการอัตโนมัติ</button><button class="btn" id="scMust" title="หาประโยคเงื่อนไข (ผูกสัญญา ค่าปรับ ไม่รวม VAT ยกเลิก ฯลฯ) แล้วทำเป็นกล่อง ⚠️ ห้ามลืมแจ้งลูกค้า ให้ทุกสคริปต์">⚠️ ห้ามลืมแจ้ง อัตโนมัติ</button>':'<button class="btn" id="scSug" title="แจ้งข้อความที่ควรแก้ หรือเสนอสคริปต์ที่ควรเพิ่ม">💡 แจ้ง/เสนอสคริปต์</button>'}</div></div>`;
+  const IG=scIG();
+  if(IG)h+=renderScriptIG(T,L,adm);else{
   if(SC.prod)h+=scInfoCard(SC.prod,adm,false);
   h+='<div class="mrow" id="scBar" style="justify-content:flex-start;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;flex-wrap:wrap">'+T.stages.map((s,i)=>`<button class="btn sm" data-scgo="${s.id}" style="border:2px solid ${SCCOL[s.id]};background:color-mix(in srgb,${SCCOL[s.id]} 18%,var(--panel2))">${i+1}. ${s.e} ${esc(s.name)}</button>`).join('')+'</div>';
   T.stages.forEach((s,i)=>{
     const xs=L.filter(x=>x.stage===s.id),col=SCCOL[s.id]||'#848e9c';
     h+=`<div id="sc-${s.id}" style="--sc:${col};scroll-margin-top:70px;margin:18px 0;border-left:6px solid ${col};border-radius:10px;background:color-mix(in srgb,${col} 6%,var(--bg));padding:0 0 4px"><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:10px;background:color-mix(in srgb,${col} 22%,var(--panel));border-radius:0 10px 0 0"><span style="background:${col};color:#0D1117;font-weight:800;border-radius:999px;padding:3px 12px;font-size:calc(14px*var(--fz,1));white-space:nowrap">STEP ${i+1}/${T.stages.length}</span><h3 style="margin:0;font-size:calc(20px*var(--fz,1));color:${col}">${s.e} ${esc(s.name)}</h3></div><div style="padding:0 12px">${xs.length?xs.map(x=>scCard(x,adm)).join(''):'<div class="hint" style="margin-bottom:8px">ยังไม่มีสคริปต์ในขั้นตอนนี้</div>'}</div></div>`;
   });
+  }
   el.innerHTML=h;if(!adm){if(SCRT)scrChip();else if(!VIEWAS)setTimeout(pulseTick,1500)};loadPImgs(el);
-  $('#scP').onchange=e=>{SC.prod=e.target.value;scTrack(SC.prod);try{localStorage.setItem('sx_scprod',SC.prod)}catch(er){}renderScript()};
+  if($('#scIG'))$('#scIG').onclick=()=>{try{localStorage.setItem('sx_sc_ig',IG?'0':'1')}catch(e){}renderScript()};
+  $$('[data-igck]').forEach(c=>c.onchange=()=>{SC.ck[c.dataset.igck]=c.checked;c.closest('.igCk').classList.toggle('ok',c.checked);const all=$$('[data-igck]'),d=all.filter(z=>z.checked).length;const pg=$('#igRcPg');if(pg)pg.textContent=`ทวนแล้ว ${d}/${all.length}`;if(d===all.length&&all.length)toast('✅ ทวนข้อมูลครบทุกข้อแล้ว')});
+  if($('#igRcClr'))$('#igRcClr').onclick=()=>{SC.ck={};renderScript()};
+  $('#scP').onchange=e=>{SC.prod=e.target.value;SC.ck={};scTrack(SC.prod);try{localStorage.setItem('sx_scprod',SC.prod)}catch(er){}renderScript()};
   $('#scQ').oninput=e=>{SC.q=e.target.value;clearTimeout(SC.t);SC.t=setTimeout(()=>{renderScript();const i=$('#scQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)};
   $('#scHl').onclick=()=>{const on=document.body.classList.toggle('nohl');try{localStorage.setItem('sx_sc_hl',on?'0':'1')}catch(e){}renderScript()};
   if($('#scAdd'))$('#scAdd').onclick=()=>scriptModal({product:SC.prod});
@@ -4554,7 +4631,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-11-26.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-11-29.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
