@@ -539,7 +539,8 @@ textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(
 .igStep em{color:var(--muted);font-style:normal}
 .igSec{margin:22px 0 8px;scroll-margin-top:70px}
 .igSec h3{display:flex;align-items:baseline;gap:10px;font-size:calc(24px*var(--fz,1));margin:0 0 12px}.igSec h3 .no{color:var(--sc);font-size:calc(28px*var(--fz,1));font-weight:900}
-.igGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.igGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.igCkL{display:grid;gap:0 10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:stretch}.igCkL .igCk{margin:4px 0}
 .igCard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.12);min-width:0}
 .igCard .ey{font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--muted);margin-bottom:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .igCard .bd{font-size:calc(17px*var(--fz,1));line-height:1.75;overflow-wrap:anywhere}
@@ -3863,7 +3864,7 @@ function scIGReconfirm(xs,adm){   // ทวนข้อมูลเป็นเ�
   let tot=0,done=0;
   const cards=xs.map(x=>{const e=scIGExtra(x,adm),sp=scSplit(x.body),items=sp.items.length?sp.items:[];
     const rows=items.map((it,i)=>{const k=x.id+':'+i,ok=!!SC.ck[k];tot++;if(ok)done++;return `<label class="igCk ${ok?'ok':''}"><input type="checkbox" data-igck="${esc(k)}" ${ok?'checked':''}><span class="no">${esc(it.n||String(i+1))}</span><span>${scFmt(it.t)}</span></label>`}).join('');
-    return `<div class="igCard igRc"><div class="ey">✅ ${esc(x.title)}${!x.product?' <span class="hint" style="border:1px solid var(--line);border-radius:999px;padding:0 8px">ทั่วไป</span>':''}</div>${e.must}${sp.intro.length?`<div class="bd" style="margin-bottom:6px">${scFmt(sp.intro.join(' '))}</div>`:''}${rows||`<div class="bd">${scIGBody(x)}</div>`}${e.aud}${scIGTools(x,adm)}</div>`}).join('');
+    return `<div class="igCard igRc"><div class="ey">✅ ${esc(x.title)}${!x.product?' <span class="hint" style="border:1px solid var(--line);border-radius:999px;padding:0 8px">ทั่วไป</span>':''}</div>${e.must}${sp.intro.length?`<div class="bd" style="margin-bottom:6px">${scFmt(sp.intro.join(' '))}</div>`:''}${rows?`<div class="igCkL">${rows}</div>`:`<div class="bd">${scIGBody(x)}</div>`}${e.aud}${scIGTools(x,adm)}</div>`}).join('');
   return `<div class="igRcBan"><span>🔒 Reconfirm — ทวนข้อมูลให้ครบทุกข้อก่อนวางสาย</span><span style="display:flex;gap:8px;align-items:center"><span class="pg" id="igRcPg">ทวนแล้ว ${done}/${tot}</span>${done?'<button class="btn sm" id="igRcClr" style="background:#fff;color:#e0263f">ล้าง</button>':''}</span></div><div class="igGrid">${cards}</div>`}
 function renderScriptIG(T,L,adm){
   let h='';
@@ -4631,7 +4632,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-11-29.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-11-29.2';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
