@@ -3501,7 +3501,8 @@ function nnBind(){
    ===================================================================== */
 const CO={d:null,f:'all',busy:false};
 const COK={amount:['💰','ยอดขายต่อวันทำงาน',v=>'฿'+fmt(Math.round(v))],point:['⭐','POINT ต่อวันทำงาน',v=>fmt(Math.round(v*10)/10)],sub:['👥','SUB ต่อวันทำงาน',v=>fmt(Math.round(v*100)/100)],
-  talk:['⏱','Talk Time เฉลี่ยต่อวัน',v=>Math.round(v)+' นาที'],hit:['🎯','อัตราวันที่มียอด',v=>Math.round(v)+'%'],ticket:['🏷️','ยอดเฉลี่ยต่อ SUB',v=>'฿'+fmt(Math.round(v))],custom:['✍️','เป้าอิสระ (กรอกเอง)',v=>fmt(Math.round(v*100)/100)]};
+  talk:['⏱','Talk Time เฉลี่ยต่อวัน',v=>(Math.round(v/60*100)/100)+' ชม.'],hit:['🎯','อัตราวันที่มียอด',v=>Math.round(v)+'%'],ticket:['🏷️','ยอดเฉลี่ยต่อ SUB',v=>'฿'+fmt(Math.round(v))],custom:['✍️','เป้าอิสระ (กรอกเอง)',v=>fmt(Math.round(v*100)/100)]};
+const coU=k=>k==='talk'?60:1;   // Talk Time เก็บเป็นนาที แต่ช่องกรอก/แสดงเป็นชั่วโมง
 const COST={proposed:['⏳','รอ Agent ตอบรับ','#f0b90b'],revise:['✏️','Agent ขอแก้ไข','#f0b90b'],active:['▶️','กำลังดำเนินการ','var(--up)'],closed:['🏁','สรุปผลแล้ว','var(--mute)'],cancelled:['🚫','ยกเลิก','var(--mute)']};
 const COOC={met:['✅','บรรลุเป้า','var(--up)'],partial:['🟡','บรรลุบางส่วน','#f0b90b'],missed:['❌','ยังไม่บรรลุ','var(--down)']};
 const COSTG=[['pitch','🎤','นำเสนอขาย','ทักทายและแนะนำตัวให้ชัด → ถามความต้องการลูกค้าก่อนเสนอ → เสนอสินค้าให้กระชับ (ภายใน 30–60 วินาทีแรก) ใช้ข้อมูลตามสคริปต์/ข้อมูลสินค้าฉบับล่าสุด ห้ามพูดเกินจริงหรือรับประกันผล'],
@@ -3593,7 +3594,7 @@ function coForm(p){
    <div class="fld"><label>ชื่อแผน</label><input id="cfT" maxlength="80" value="${esc(p?p.title:'')}" placeholder="เช่น เพิ่ม POINT ต่อวันให้ถึงเป้าภายใน 30 วัน"></div>
    <div class="fld"><label>ตัวชี้วัด KPI</label><select id="cfK">${Object.keys(COK).map(k=>`<option value="${k}" ${k===k0?'selected':''}>${COK[k][0]} ${COK[k][1]}</option>`).join('')}</select></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fld" style="flex:1;min-width:130px"><label>เริ่ม</label><input type="date" id="cfF" value="${f0}"></div><div class="fld" style="flex:1;min-width:130px"><label>สิ้นสุด (ไม่เกิน 3 เดือน)</label><input type="date" id="cfE" value="${t0}"></div></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fld" style="flex:1;min-width:130px"><label>ค่าเริ่มต้น (Baseline)</label><input type="number" id="cfB" step="any" value="${p&&p.baseline!=null?p.baseline:''}"></div><div class="fld" style="flex:1;min-width:130px"><label>เป้าหมาย</label><input type="number" id="cfG" step="any" value="${p&&p.target!=null?p.target:''}"></div><div class="fld" id="cfUw" style="flex:1;min-width:100px"><label>หน่วย (เป้าอิสระ)</label><input id="cfU" maxlength="20" value="${esc(p?p.unit:'')}"></div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fld" style="flex:1;min-width:130px"><label>ค่าเริ่มต้น (Baseline) <span class="cfUn hint"></span></label><input type="number" id="cfB" step="any" value="${p&&p.baseline!=null?Math.round(p.baseline/coU(p.kpi)*100)/100:''}"></div><div class="fld" style="flex:1;min-width:130px"><label>เป้าหมาย <span class="cfUn hint"></span></label><input type="number" id="cfG" step="any" value="${p&&p.target!=null?Math.round(p.target/coU(p.kpi)*100)/100:''}"></div><div class="fld" id="cfUw" style="flex:1;min-width:100px"><label>หน่วย (เป้าอิสระ)</label><input id="cfU" maxlength="20" value="${esc(p?p.unit:'')}"></div></div>
    <div class="hint" style="margin-bottom:4px">ปรับระยะเวลาได้อิสระ แต่ไม่เกิน 3 เดือน · เลือกด่วน: <a class="plk" data-cfd="7">7 วัน</a> · <a class="plk" data-cfd="14">14 วัน</a> · <a class="plk" data-cfd="30">30 วัน</a> · <a class="plk" data-cfd="3m">3 เดือน</a> · <b id="cfDn"></b></div>
    <div class="hint" id="cfH" style="margin-bottom:6px"></div>
    <div class="panel" style="margin:8px 0;background:var(--panel2)"><b>📊 เปรียบเทียบกับทีม (ค่าเฉลี่ย / ค่ากลาง)</b><div class="hint">ข้อมูล Agent ทุกคนในทีมเดียวกัน “ย้อนหลังจากวันก่อนเริ่มแผน” ใช้ประกอบการตั้งเป้าและการโค้ช</div>
@@ -3606,18 +3607,21 @@ function coForm(p){
    <div class="fld"><label>สิ่งที่โค้ชจะช่วย/สนับสนุน (ไม่บังคับ)</label><textarea id="cfS" rows="2" maxlength="600">${esc(p?p.support:'')}</textarea></div>
    <div style="text-align:right;display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn primary" id="cfOk">${edit?'บันทึกและเสนออีกครั้ง':'เสนอแผนให้ Agent'}</button></div>`);
   let touched=!!(p&&p.baseline!=null),BD=Math.max(7,Math.min(180,(p&&p.benchDays)||30));
+  let lastK=$('#cfK').value;
   const agent=()=>edit?p.agent:$('#cfA').value,upd=()=>{const k=$('#cfK').value;$('#cfUw').style.display=k==='custom'?'':'none';
+    $$('.cfUn').forEach(x=>x.textContent=k==='talk'?'(ชั่วโมง)':'');
+    if(k!==lastK){['#cfB','#cfG'].forEach(id=>{const e=$(id);if(e.value!=='')e.value=Math.round(+e.value*coU(lastK)/coU(k)*100)/100});lastK=k}
     const f=$('#cfF').value;if(!f||k==='custom'){$('#cfH').textContent=k==='custom'?'เป้าอิสระ: โค้ชบันทึกค่าด้วยการ “เช็กอิน” ระหว่างแผน':'';bn();return}
     const r=coKpi(agent(),k,addDays(f,-30),addDays(f,-1));
     $('#cfH').innerHTML=r.v==null?'ยังไม่มีข้อมูลย้อนหลัง 30 วันก่อนเริ่มของ Agent คนนี้ — กรอกค่าเริ่มต้นเอง':`ค่าเฉลี่ย 30 วันก่อนเริ่มของ Agent = <b>${COK[k][2](r.v)}</b> (${r.n} วัน) · แนะนำเป้า: <a class="plk" data-cfs="1.1">+10%</a> · <a class="plk" data-cfs="1.2">+20%</a> · <a class="plk" data-cfs="1.3">+30%</a>`;
-    if(!touched&&r.v!=null)$('#cfB').value=Math.round(r.v*100)/100;
-    $$('[data-cfs]').forEach(a=>a.onclick=()=>{const b=r.v;if(b!=null)$('#cfG').value=Math.round(b*+a.dataset.cfs*100)/100});bn()},
+    if(!touched&&r.v!=null)$('#cfB').value=Math.round(r.v/coU(k)*100)/100;
+    $$('[data-cfs]').forEach(a=>a.onclick=()=>{const b=r.v;if(b!=null)$('#cfG').value=Math.round(b*+a.dataset.cfs/coU(k)*100)/100});bn()},
     bn=()=>{const f=$('#cfF').value,box=$('#cfBn');if(!box)return;if(!f){box.innerHTML='<div class="hint">เลือกวันเริ่มแผนก่อน</div>';return}
       const w=coBnWin(BD,addDays(f,-1)),B=coBench(agent(),w.from,w.to),k=$('#cfK').value;$('#cfBd').value=BD;$$('[data-bnd]').forEach(c=>c.classList.toggle('on',+c.dataset.bnd===BD));
       box.innerHTML=coBnHTML(B,k);
       const r=B&&B.rows.find(x=>x.k===k);
       $('#cfBt').innerHTML=`ช่วงอ้างอิง ${dShort(w.from)} – ${dShort(w.to)}`+(r&&r.med!=null?` · ตั้งเป้าจากทีม (${esc(COK[k][1])}): <a class="plk" data-cft="med">ค่ากลาง ${COK[k][2](r.med)}</a> · <a class="plk" data-cft="mean">ค่าเฉลี่ย ${COK[k][2](r.mean)}</a> · <a class="plk" data-cft="p75">Top 25% ${COK[k][2](r.p75)}</a>`:'');
-      $$('[data-cft]').forEach(a=>a.onclick=()=>{const v=r[a.dataset.cft];if(v!=null){$('#cfG').value=Math.round(v*100)/100;toast('ตั้งเป้า = '+COK[k][2](v))}})};
+      $$('[data-cft]').forEach(a=>a.onclick=()=>{const v=r[a.dataset.cft];if(v!=null){$('#cfG').value=Math.round(v/coU(k)*100)/100;toast('ตั้งเป้า = '+COK[k][2](v))}})};
   $$('[data-bnd]').forEach(c=>c.onclick=()=>{BD=+c.dataset.bnd;bn()});$('#cfBd').onchange=e=>{BD=Math.max(7,Math.min(180,Math.round(+e.target.value)||30));bn()};
   ['#cfK','#cfF'].forEach(s=>$(s).onchange=upd);const maxE=f=>{const [y,m,d]=f.split('-').map(Number),tm=m-1+3,yy=y+Math.floor(tm/12),mm=tm%12,dim=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();return addDays(yy+'-'+pad(mm+1)+'-'+pad(Math.min(d,dim)),-1)},
     fixE=()=>{const f=$('#cfF').value,e=$('#cfE');if(!f)return;e.min=f;e.max=maxE(f);if(e.value&&e.value>e.max)e.value=e.max;if(e.value&&e.value<f)e.value=f;const n=e.value?Math.round((Date.parse(e.value)-Date.parse(f))/864e5)+1:0;$('#cfDn').textContent=n?`ระยะเวลา ${n} วัน`:''};
@@ -3628,7 +3632,7 @@ function coForm(p){
   $$('[data-cfst]').forEach(c=>c.onchange=()=>{if(!rTouched||!$('#cfR').value.trim()){$('#cfR').value=coRulesFrom(stg());rTouched=false}else if(confirm('ปรับข้อความเงื่อนไขตามขั้นตอนที่เลือกใหม่? (ข้อความที่แก้ไว้จะถูกแทนที่)'))$('#cfR').value=coRulesFrom(stg())});
   $('#cfR').oninput=()=>{rTouched=true};
   upd();
-  $('#cfOk').onclick=()=>coDo(async()=>{const r=await api('coachSave',{id:p?p.id:undefined,agent:agent(),title:$('#cfT').value,kpi:$('#cfK').value,from:$('#cfF').value,to:$('#cfE').value,baseline:$('#cfB').value,target:$('#cfG').value,unit:$('#cfU').value,plan:$('#cfP').value,support:$('#cfS').value,stages:stg(),rules:$('#cfR').value,benchDays:BD});closeModal();toast(edit?'บันทึกแล้ว — เสนอให้ Agent อีกครั้ง':'เสนอแผนให้ Agent แล้ว — ดาวน์โหลดเอกสารให้ลงนามได้');await renderCoach(true);const nid=(r&&r.id)||(p&&p.id);if(nid)setTimeout(()=>coDetail(nid,false,true),60)});
+  $('#cfOk').onclick=()=>coDo(async()=>{const r=await api('coachSave',{id:p?p.id:undefined,agent:agent(),title:$('#cfT').value,kpi:$('#cfK').value,from:$('#cfF').value,to:$('#cfE').value,baseline:$('#cfB').value===''?'':+$('#cfB').value*coU($('#cfK').value),target:$('#cfG').value===''?'':+$('#cfG').value*coU($('#cfK').value),unit:$('#cfU').value,plan:$('#cfP').value,support:$('#cfS').value,stages:stg(),rules:$('#cfR').value,benchDays:BD});closeModal();toast(edit?'บันทึกแล้ว — เสนอให้ Agent อีกครั้ง':'เสนอแผนให้ Agent แล้ว — ดาวน์โหลดเอกสารให้ลงนามได้');await renderCoach(true);const nid=(r&&r.id)||(p&&p.id);if(nid)setTimeout(()=>coDetail(nid,false,true),60)});
 }
 async function coDo(fn){if(CO.busy)return;CO.busy=true;try{await fn()}catch(e){toast(e.message||'ไม่สำเร็จ')}finally{CO.busy=false}}
 function coPdf(p,bd){   // เอกสารข้อตกลงการโค้ช — พิมพ์/บันทึกเป็น PDF ผ่านหน้าต่างพิมพ์ของเบราว์เซอร์
@@ -3791,7 +3795,10 @@ async function ensureScripts(force){
   if(S.tab==='script')renderScript();
 }
 const SCCOL={pitch:'#40c4ff',benefit:'#b388ff',object:'#ff8a50',value:'#f0b90b',second:'#ff6e9c',reconfirm:'#0ecb81'};
-function scPName(id){const p=((SC.d||{}).products||[]).find(x=>x.id===id);return p?p.name:id}
+const SC_NAMEL=/^ชื่อ(?:แสดง|สินค้า)?\s*[:：]\s*/;   // บรรทัด “ชื่อ: …” ในคุณสมบัติ = ชื่อที่แสดงในเมนูสคริปต์ (ไม่แตะชื่อจริงที่ใช้จับคู่ยอดขาย)
+function scPName(id){const f=((SC.d||{}).info||{})[id];if(f&&f.features){const l=String(f.features).split('\n').map(x=>x.trim()).find(x=>SC_NAMEL.test(x));if(l){const n=l.replace(SC_NAMEL,'').trim();if(n)return n}}
+  const p=((SC.d||{}).products||[]).find(x=>x.id===id);return p?p.name:id}
+function scPNameReal(id){const p=((SC.d||{}).products||[]).find(x=>x.id===id);return p?p.name:id}
 
 function scImg(u){u=String(u||'');const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1000':u}
 function scAudio(u){u=String(u||'').trim();if(!u)return '';
@@ -3852,7 +3859,7 @@ function scSplit(t){   // แยกเป็นรายข้อ: ถ้าพ�
 }
 SC.seen=SC.seen||{};
 SC.seen=SC.seen||{};
-function scBox(cls,h,t){const x=scSplit(t);if(!x.items.length&&!x.intro.length)return '';
+function scBox(cls,h,t){t=String(t||'').split('\n').filter(l=>!SC_NAMEL.test(l.trim())).join('\n');const x=scSplit(t);if(!x.items.length&&!x.intro.length)return '';
   return `<div class="pbx ${cls}"><div class="pbh">${h}</div>${x.intro.length?`<div class="pintro">${scFmt(x.intro.join(' '))}</div>`:''}<div class="${cls==='pbf'?'pgrid':'pcl'}">${x.items.map(i=>`<div class="pit"><span class="${cls==='pbf'?'pck':'pno'}">${cls==='pbf'?'✓':esc(i.n||'•')}</span><span style="min-width:0;overflow-wrap:anywhere">${scFmt(i.t)}</span></div>`).join('')}</div></div>`
 }
 function scTrack(pid){if(!pid||SC.seen[pid])return;SC.seen[pid]=1;try{api('scView',{product:pid}).catch(function(){});if(SC.d){SC.d.views=SC.d.views||{};SC.d.views[pid]=(SC.d.views[pid]||0)+1}}catch(e){}}
@@ -3928,10 +3935,10 @@ const scPriceLine=pid=>{const f=((SC.d||{}).info||{})[pid]||{};return scLines(f.
 function scPrice(pid){const pl=scPriceLine(pid);if(pl){const m=pl.match(/(\d[\d,]*(?:\.\d+)?)/);if(m)return m[1]}
   const n=scPName(pid),f=((SC.d||{}).info||{})[pid]||{},m=(n+' '+(f.features||'')).match(/(\d[\d,]*(?:\.\d+)?)\s*(?:บาท|baht|฿|บ\.)/i);return m?m[1]:''}
 function scIGHero(pid){
-  const f=((SC.d||{}).info||{})[pid]||{},pr=scPrice(pid),feats=scLines(f.features||'').map(scPlain).filter(x=>x.length<=60&&!/^ราคา\s*[:：]?\s*\d/.test(x)).slice(0,5);
+  const f=((SC.d||{}).info||{})[pid]||{},pr=scPrice(pid),feats=scLines(f.features||'').map(scPlain).filter(x=>x.length<=60&&!/^ราคา\s*[:：]?\s*\d/.test(x)&&!SC_NAMEL.test(x)).slice(0,5);
   const tx=scPriceLine(pid)||(scPName(pid)+' '+(f.features||'')),dd=tx.match(/(\d+)\s*(?:วัน|days?)/i);
   const per=(dd?`บาท / ${dd[1]} วัน`:/(\/\s*ปี|ต่อปี|รายปี|year)/i.test(tx)?'บาท / ปี':/(\/\s*เดือน|ต่อเดือน|รายเดือน|month)/i.test(tx)?'บาท / เดือน':'บาท')+(/รวม\s*(ภาษี|vat)/i.test(tx)?' (รวมภาษี)':/ไม่รวม\s*(ภาษี|vat)/i.test(tx)?' (ไม่รวมภาษี)':'');
-  return `<div class="igHero"><div style="flex:1;min-width:min(100%,320px)"><div class="eb">SALES SCRIPT · ${esc(skillOf(pid)||'สคริปต์ขาย')}</div><h2>${esc(scPName(pid))}</h2>${f.features?`<div class="sub">${esc(scPlain(scLines(f.features)[0]||''))}</div>`:''}</div>
+  return `<div class="igHero"><div style="flex:1;min-width:min(100%,320px)"><div class="eb">SALES SCRIPT · ${esc(skillOf(pid)||'สคริปต์ขาย')}</div><h2>${esc(scPName(pid))}</h2>${(()=>{const l=scLines(f.features||'').map(scPlain).find(x=>!SC_NAMEL.test(x)&&!/^ราคา\s*[:：]?\s*\d/.test(x));return l?`<div class="sub">${esc(l)}</div>`:''})()}</div>
    ${pr?`<div class="igPrice"><b>${esc(pr)}</b><span>${per}</span></div>`:''}
    ${feats.length>1?`<div class="igTiles">${feats.map(t=>{const m=t.match(/^(.{1,18}?)[\s:：-]+(.+)$/);return m&&/\d/.test(m[1])?`<div><b>${esc(m[1])}</b>${esc(m[2])}</div>`:`<div><b>✓</b>${esc(t)}</div>`}).join('')}</div>`:''}</div>`}
 function scIGTools(x,adm){return `<div class="tl"><button class="btn sm" data-sccp="${esc(x.id)}">📋 คัดลอก</button>${adm?`<button class="btn sm" data-scedit="${esc(x.id)}">✏️</button><button class="btn sm" data-scdel="${esc(x.id)}">🗑</button>`:`<button class="btn sm" data-screp="${esc(x.id)}" title="ข้อความนี้ควรแก้ไข? แจ้งแอดมิน">🚩</button>`}</div>`}
@@ -4718,7 +4725,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-12-01.4';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-12-01.6';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
