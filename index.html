@@ -689,7 +689,7 @@ body.nohl .hlw::before{content:""}
     </div>
     <span id="customBox" hidden>จาก <input type="date" id="cFrom"> ถึง <input type="date" id="cTo"></span>
     <span id="anchorBox" title="วันที่สิ้นสุดของช่วง">สิ้นสุด <input type="date" id="anchorIn"></span>
-    <span class="tgl" id="maTgl"><label class="chk"><input type="checkbox" id="maChk" checked> MA</label><label class="chk"><input type="checkbox" id="emaChk" checked> EMA</label></span>
+    <span class="tgl" id="maTgl"><label class="chk"><input type="checkbox" id="maChk"> MA</label><label class="chk"><input type="checkbox" id="emaChk"> EMA</label></span>
   </div>
 
   <div class="panel" id="chartPanel">
@@ -904,7 +904,7 @@ Object.defineProperty(METRIC.prod,'label',{get:()=>'📦 '+prodTitle()+' ('+({q:
 Object.defineProperty(METRIC.prod,'unit',{get:()=>(S.pmeas==='a'?'฿':'')});
 const DEFN={day:30,month:12,year:4},RANGES={'1W':{m:'day',n:7},'1M':{m:'day',n:30},'3M':{m:'day',n:90},'1Y':{m:'month',n:12},'ALL':{m:'year',n:4}};
 const MAC={5:'#f0b90b',10:'#b388ff',20:'#40c4ff'},MAL=[5,10,20],LOOK=19;
-const S={com:{ym:'',who:'',el:null,target:null},rank:{mode:'month',anchor:'',grp:'all',view:'person',pm:'amount',pby:'amount',sort:'_t'},metric:'amount',count:null,range:null,ma:true,ema:true,tab:'today',mode:'day',ctype:'bar',scope:{type:'all'},split:false,boardMode:'person',anchor:'',adm:'sales'};
+const S={com:{ym:'',who:'',el:null,target:null},rank:{mode:'month',anchor:'',grp:'all',view:'person',pm:'amount',pby:'amount',sort:'_t'},metric:'amount',count:null,range:null,ma:false,ema:false,tab:'today',mode:'day',ctype:'bar',scope:{type:'all'},split:false,boardMode:'person',anchor:'',adm:'sales'};
 const PREV={};
 let PS=[],PRODS=[],PSBY={};const BCHID=new Set();
 const ROLE={admin:'แอดมิน',senior:'Senior Leader',leader:'Leader','':'สมาชิก'};
@@ -2155,7 +2155,7 @@ function miniChart(labels,vals,type,color,fmtv){
 /* ---------- กราฟสินค้า: ใช้งานเหมือนกราฟยอดขาย (รายวัน/เดือน/ปี · 1W/1M/3M/1Y/ALL · กำหนดเอง · MA/EMA · แท่งเทียน/เส้น/แท่ง) ---------- */
 function pcState(R){
   const C=R.pc||(R.pc={});
-  if(C.mode==null){Object.assign(C,{prod:C.prod||'',met:C.met||'a',type:C.type||'bar',mode:'day',count:30,range:'1M',ma:true,ema:true})}
+  if(C.mode==null){Object.assign(C,{prod:C.prod||'',met:C.met||'a',type:C.type||'bar',mode:'day',count:30,range:'1M',ma:false,ema:false})}
   if(!C.anchor)C.anchor=D.psAsOf||D.asOf||today;if(C.anchor>today)C.anchor=today;
   return C;
 }
@@ -2267,7 +2267,7 @@ function prodSections(R,key,pk){
     return `<tr class="row"><td class="rk"><span class="medal">${medal(i)}</span></td><td><b>${esc(prodName(x.id))}</b></td><td><span class="role">${esc(skillOf(x.id))}</span></td><td class="num"><b>${pf(x.pv)}</b>${by==='amount'&&x.q?`<div class="hint">${fmt(x.q)} ชิ้น</div>`:''}<div class="pbar"><i style="width:${x.pv/ptop*100}%"></i></div></td><td class="num">${(x.pv/ptot*100).toFixed(1)}%</td><td class="num ${k}">${pc==null?'–':(pc>=0?'▲ +':'▼ ')+pc.toFixed(1)+'%'}</td></tr>`}).join('')}</tbody></table></div>`
     :`<div class="empty">ยังไม่มียอดขายรายสินค้าของ${rkLabel(key)} (แอดมินบันทึกที่ แอดมิน → สินค้า/Skill หรือแท็บ ProductSales ในชีต)</div>`;
   h+=`<div class="hint" style="margin-top:6px">นับเฉพาะข้อมูลของคนที่คุณมีสิทธิ์เห็น · ไม่เกี่ยวกับยอดในแท็บ Sales และไม่ทำให้ TOKEN เพิ่ม</div></div>`;
-  h+=orderAuditHTML(R,key);
+  // (เอาส่วน “ตรวจสอบการออก ORDER” ออกตามที่แอดมินขอ 1 ธ.ค. 69 — การตั้ง “สินค้าที่ต้องเน้นขาย” ย้ายไปหน้า วันนี้)
   h+=prodRankHTML(R,key,by);
   h+=prodWhoHTML(key,by);
   h+=agentMixHTML(R,key);
@@ -2341,7 +2341,7 @@ function auDetail(id,rg,by){
 function auSetM(again){
   const F=auCfg().focus||{},teams=TEAMS.filter(t=>MEM.some(m=>m.team===t.id&&AG(m)));let sc=S.tf&&F[S.tf]?S.tf:'*';
   const groups={};PRODS.filter(p=>p.active===undefined||p.active===''||+p.active!==0||String(p.active)==='true').forEach(p=>{(groups[p.skill||'อื่นๆ']||(groups[p.skill||'อื่นๆ']=[])).push(p)});
-  const draw=()=>{const cur=new Set(F[sc]||(sc!=='*'?[]:[]));openModal(`<h3>⚙️ กำหนดสินค้าที่ต้องขาย</h3><div class="hint">ใช้ตรวจสอบว่าพนักงานออก ORDER ตรงกับสินค้าที่กำหนดหรือไม่ · ตั้ง “ทุกทีม” เป็นค่าหลัก แล้วตั้งแยกบางทีมได้ (ทีมที่ตั้งแยกจะใช้ของทีมนั้นแทน)</div>
+  const draw=()=>{const cur=new Set(F[sc]||(sc!=='*'?[]:[]));openModal(`<h3>⚙️ กำหนดสินค้าที่ต้องขาย</h3><div class="hint">แสดงเป็น “🎯 สินค้าที่ต้องเน้นขาย” บนหน้า วันนี้ ของพนักงาน · ตั้ง “ทุกทีม” เป็นค่าหลัก แล้วตั้งแยกบางทีมได้ (ทีมที่ตั้งแยกจะใช้ของทีมนั้นแทน)</div>
      <div class="fld"><label>ใช้กับ</label><select id="auSc"><option value="*" ${sc==='*'?'selected':''}>ทุกทีม (ค่าหลัก)</option>${teams.map(t=>`<option value="${esc(t.id)}" ${sc===t.id?'selected':''}>${esc(t.name)}${F[t.id]?' ✓ ตั้งแยกไว้':''}</option>`).join('')}</select></div>
      <div class="fld"><label>เลือกสินค้าที่ต้องขาย <span class="hint">(${cur.size} รายการ)</span></label><input id="auQ" placeholder="🔎 ค้นหาสินค้า…" style="margin-bottom:6px"><div id="auL" style="max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px">${Object.keys(groups).sort().map(g=>`<div class="aug"><label style="font-weight:700;display:flex;gap:6px;align-items:center;margin:6px 0 2px"><input type="checkbox" data-aug="${esc(g)}" style="width:auto"> ${esc(g)}</label>${groups[g].map(p=>`<label class="aui" style="display:flex;gap:6px;align-items:center;padding:2px 0 2px 22px;font-size:calc(13px*var(--fz,1))"><input type="checkbox" data-aup="${esc(p.id)}" data-g="${esc(g)}" ${cur.has(p.id)?'checked':''} style="width:auto"> ${esc(p.name)}</label>`).join('')}</div>`).join('')}</div></div>
      <div class="fld"><label>เกณฑ์ขายตรง (%) — ต่ำกว่านี้ขึ้น ⚠️</label><input type="number" id="auMin" min="0" max="100" value="${auCfg().focusMin||70}" style="width:110px"></div>
@@ -4715,7 +4715,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-11-30.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-12-01.2';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
@@ -5701,7 +5701,8 @@ async function renderToday(){
   if(agent||!tdMgr())x+=`<h3 style="margin:14px 0 6px">📌 สิ่งที่รอฉันทำ</h3>${act.length?act.slice(0,8).map(i=>`<div class="tdi ${i.tone||''}" data-tdgo="${esc(i.go||'')}"><span>${TDIC[i.k]||'⏰'}</span><div>${esc(i.k==='coach'?i.text.replace(/^\S+\s/,''):i.text)}</div><b>›</b></div>`).join(''):'<div class="hint">ไม่มีเรื่องค้าง ✅</div>'}`;
   if(!tdMgr()&&MEM.some(m=>m.id===id&&AG(m)))x+=`<div id="tdTg"></div>`;
   if(tdMgr())x+=`<h3 style="margin:16px 0 6px">👥 ลูกทีมของฉันวันนี้</h3><div id="tdTeam">${TD.team?tdTeamHTML(TD.team):'<div class="hint">⏳ กำลังโหลด…</div>'}</div>`;
-  if(F.length)x+=`<h3 style="margin:14px 0 6px">🎯 สินค้าที่ต้องเน้นขาย</h3><div>${F.map(p=>`<span class="auf on">${esc(prodName(p))}</span>`).join(' ')}</div>`;
+  const canF=(D.isAdmin||String((D.me||{}).role||'').trim()==='senior')&&!VIEWAS;
+  if(F.length||canF)x+=`<h3 style="margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px">🎯 สินค้าที่ต้องเน้นขาย${canF?'<button class="btn sm" id="tdFocus">⚙️ กำหนดสินค้า</button>':''}</h3><div>${F.length?F.map(p=>`<span class="auf on">${esc(prodName(p))}</span>`).join(' '):'<span class="hint">ยังไม่ได้กำหนด</span>'}</div>`;
   if(MEM.some(m=>m.id===id&&AG(m)))x+=`<h3 style="margin:16px 0 6px">📇 โปรไฟล์ของฉัน</h3><div id="tdProf" class="tdprof">${TD.prof&&TD.prof.m===id?'':'<div class="hint">⏳ กำลังโหลดโปรไฟล์…</div>'}</div>`;   // โปรไฟล์อยู่ถัดจาก "วันนี้"
   if(!tdMgr()&&!menuList().find(t=>t.id==='feed'&&t.show))x+=`<div style="margin-top:14px;text-align:right"><button class="btn sm" id="tdFb">💬 ส่งความคิดเห็น/ปัญหาถึงแอดมิน</button></div>`;
   x+=`</div>`;   // (เอาปุ่มลัดไปเมนูออก — ซ้ำกับแถบเมนูด้านบน)
@@ -5709,6 +5710,7 @@ async function renderToday(){
   $$('[data-tdgo]',el).forEach(b=>b.onclick=()=>tdGo(b.dataset.tdgo));$$('[data-tdt]',el).forEach(b=>b.onclick=()=>goTab(b.dataset.tdt));
   if($('#tdClaim'))$('#tdClaim').onclick=()=>goTab('login');
   if($('#tdFb'))$('#tdFb').onclick=tdFbM;
+  if($('#tdFocus'))$('#tdFocus').onclick=()=>auSetM(renderToday);
   if($('#tdTg')){const ym=(D.psAsOf||D.asOf||today).slice(0,7);tgLoad(ym).then(R=>{const b=$('#tdTg');if(!b||S.tab!=='today')return;const L=R.list.filter(x=>x.m===id);if(!L.length){b.innerHTML='';return}
     const sold=tgSold(ym),dy=tgDays(ym);
     b.innerHTML=`<h3 style="margin:16px 0 6px;display:flex;justify-content:space-between;align-items:center">🎯 TARGET สินค้าเดือนนี้ของฉัน <button class="btn sm" id="tdTgGo">ดูทั้งหมด ›</button></h3><div class="wfk">${L.map(x=>{const s2=sold[id+'|'+x.p]||0,pc=s2/x.q*100,rem=Math.max(0,x.q-s2);return `<div style="--c:${tgCol(pc)}"><small>${esc(prodName(x.p))}</small><b>${fmt(s2)} / ${fmt(x.q)}</b><i style="display:block">${tgBar(pc,110)} <b style="color:${tgCol(pc)}">${pc.toFixed(0)}%</b></i><i style="display:block">${rem?'ขาดอีก '+fmt(rem)+' ชิ้น'+(dy.left?' · วันละ ~'+fmt(Math.ceil(rem/dy.left)):''):'✅ ครบเป้าแล้ว!'}</i></div>`}).join('')}</div>`;
