@@ -3924,10 +3924,13 @@ function typeModal(t){
 /* ===== 🖼 Infographic view (ข้อมูลเหมือนเดิมทุกตัวอักษร — เปลี่ยนแค่การจัดวาง) ===== */
 SC.ck=SC.ck||{};
 const scIG=()=>{try{return localStorage.getItem('sx_sc_ig')!=='0'}catch(e){return true}};
-function scPrice(pid){const n=scPName(pid),f=((SC.d||{}).info||{})[pid]||{},m=(n+' '+(f.features||'')).match(/(\d[\d,]*(?:\.\d+)?)\s*(?:บาท|baht|฿|บ\.)/i);return m?m[1]:''}
+const scPriceLine=pid=>{const f=((SC.d||{}).info||{})[pid]||{};return scLines(f.features||'').map(scPlain).find(t=>/^ราคา\s*[:：]?\s*\d/.test(t))||''};   // บรรทัด “ราคา …” ในคุณสมบัติ = ใช้แทนราคาในชื่อ
+function scPrice(pid){const pl=scPriceLine(pid);if(pl){const m=pl.match(/(\d[\d,]*(?:\.\d+)?)/);if(m)return m[1]}
+  const n=scPName(pid),f=((SC.d||{}).info||{})[pid]||{},m=(n+' '+(f.features||'')).match(/(\d[\d,]*(?:\.\d+)?)\s*(?:บาท|baht|฿|บ\.)/i);return m?m[1]:''}
 function scIGHero(pid){
-  const f=((SC.d||{}).info||{})[pid]||{},pr=scPrice(pid),feats=scLines(f.features||'').map(scPlain).filter(x=>x.length<=60).slice(0,5);
-  const per=/(ปี|year)/i.test(scPName(pid)+' '+(f.features||''))?'บาท / ปี':/(เดือน|month)/i.test(scPName(pid)+' '+(f.features||''))?'บาท / เดือน':'บาท';
+  const f=((SC.d||{}).info||{})[pid]||{},pr=scPrice(pid),feats=scLines(f.features||'').map(scPlain).filter(x=>x.length<=60&&!/^ราคา\s*[:：]?\s*\d/.test(x)).slice(0,5);
+  const tx=scPriceLine(pid)||(scPName(pid)+' '+(f.features||'')),dd=tx.match(/(\d+)\s*(?:วัน|days?)/i);
+  const per=(dd?`บาท / ${dd[1]} วัน`:/(\/\s*ปี|ต่อปี|รายปี|year)/i.test(tx)?'บาท / ปี':/(\/\s*เดือน|ต่อเดือน|รายเดือน|month)/i.test(tx)?'บาท / เดือน':'บาท')+(/รวม\s*(ภาษี|vat)/i.test(tx)?' (รวมภาษี)':/ไม่รวม\s*(ภาษี|vat)/i.test(tx)?' (ไม่รวมภาษี)':'');
   return `<div class="igHero"><div style="flex:1;min-width:min(100%,320px)"><div class="eb">SALES SCRIPT · ${esc(skillOf(pid)||'สคริปต์ขาย')}</div><h2>${esc(scPName(pid))}</h2>${f.features?`<div class="sub">${esc(scPlain(scLines(f.features)[0]||''))}</div>`:''}</div>
    ${pr?`<div class="igPrice"><b>${esc(pr)}</b><span>${per}</span></div>`:''}
    ${feats.length>1?`<div class="igTiles">${feats.map(t=>{const m=t.match(/^(.{1,18}?)[\s:：-]+(.+)$/);return m&&/\d/.test(m[1])?`<div><b>${esc(m[1])}</b>${esc(m[2])}</div>`:`<div><b>✓</b>${esc(t)}</div>`}).join('')}</div>`:''}</div>`}
@@ -4715,7 +4718,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-12-01.2';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-12-01.4';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
