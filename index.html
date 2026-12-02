@@ -4725,7 +4725,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-12-01.6';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-12-02.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
@@ -5708,8 +5708,8 @@ async function renderToday(){
   else{const all=AGM(),tp=all.reduce((s,m)=>s+v([m.id],'m',ym,'point'),0);x+=`<div style="--c:var(--up)"><small>⭐ POINT รวม (ที่คุณเห็น) เดือนนี้</small><b>${fmt(tp)}</b><i>${all.length} คน</i></div><div style="--c:var(--flat)"><small>📈 ข้อมูลล่าสุดถึง</small><b style="font-size:calc(20px*var(--fz,1))">${asOf?dShort(asOf):'–'}</b><i>${asOf&&asOf<addDays(today,-1)?'⚠️ ข้อมูลยังไม่อัปเดต':'อัปเดตแล้ว'}</i></div>`}
   if(tdMgr())x+=`<div data-tdgo="appr" style="--c:${act.length?'var(--down)':'var(--up)'};cursor:pointer"><small>✅ รออนุมัติ / รอดำเนินการ</small><b>${act.length}</b><i>${act.length?'กดเพื่อจัดการ ›':'ไม่มีเรื่องค้าง 🎉'}</i></div>`;
   x+=`</div>`;
+  if(MEM.some(m=>m.id===id&&AG(m)))x+=`<div id="tdTg"></div>`;   // 🎯 TARGET ของฉัน (ทุกคนที่เป็น Agent — แสดงเฉพาะของตัวเอง)
   if(agent||!tdMgr())x+=`<h3 style="margin:14px 0 6px">📌 สิ่งที่รอฉันทำ</h3>${act.length?act.slice(0,8).map(i=>`<div class="tdi ${i.tone||''}" data-tdgo="${esc(i.go||'')}"><span>${TDIC[i.k]||'⏰'}</span><div>${esc(i.k==='coach'?i.text.replace(/^\S+\s/,''):i.text)}</div><b>›</b></div>`).join(''):'<div class="hint">ไม่มีเรื่องค้าง ✅</div>'}`;
-  if(!tdMgr()&&MEM.some(m=>m.id===id&&AG(m)))x+=`<div id="tdTg"></div>`;
   if(tdMgr())x+=`<h3 style="margin:16px 0 6px">👥 ลูกทีมของฉันวันนี้</h3><div id="tdTeam">${TD.team?tdTeamHTML(TD.team):'<div class="hint">⏳ กำลังโหลด…</div>'}</div>`;
   const canF=(D.isAdmin||String((D.me||{}).role||'').trim()==='senior')&&!VIEWAS;
   if(F.length||canF)x+=`<h3 style="margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px">🎯 สินค้าที่ต้องเน้นขาย${canF?'<button class="btn sm" id="tdFocus">⚙️ กำหนดสินค้า</button>':''}</h3><div>${F.length?F.map(p=>`<span class="auf on">${esc(prodName(p))}</span>`).join(' '):'<span class="hint">ยังไม่ได้กำหนด</span>'}</div>`;
@@ -5721,10 +5721,22 @@ async function renderToday(){
   if($('#tdClaim'))$('#tdClaim').onclick=()=>goTab('login');
   if($('#tdFb'))$('#tdFb').onclick=tdFbM;
   if($('#tdFocus'))$('#tdFocus').onclick=()=>auSetM(renderToday);
-  if($('#tdTg')){const ym=(D.psAsOf||D.asOf||today).slice(0,7);tgLoad(ym).then(R=>{const b=$('#tdTg');if(!b||S.tab!=='today')return;const L=R.list.filter(x=>x.m===id);if(!L.length){b.innerHTML='';return}
-    const sold=tgSold(ym),dy=tgDays(ym);
-    b.innerHTML=`<h3 style="margin:16px 0 6px;display:flex;justify-content:space-between;align-items:center">🎯 TARGET สินค้าเดือนนี้ของฉัน <button class="btn sm" id="tdTgGo">ดูทั้งหมด ›</button></h3><div class="wfk">${L.map(x=>{const s2=sold[id+'|'+x.p]||0,pc=s2/x.q*100,rem=Math.max(0,x.q-s2);return `<div style="--c:${tgCol(pc)}"><small>${esc(prodName(x.p))}</small><b>${fmt(s2)} / ${fmt(x.q)}</b><i style="display:block">${tgBar(pc,110)} <b style="color:${tgCol(pc)}">${pc.toFixed(0)}%</b></i><i style="display:block">${rem?'ขาดอีก '+fmt(rem)+' ชิ้น'+(dy.left?' · วันละ ~'+fmt(Math.ceil(rem/dy.left)):''):'✅ ครบเป้าแล้ว!'}</i></div>`}).join('')}</div>`;
-    $('#tdTgGo').onclick=()=>{TG.view='tg';TG.ym=ym;goTab('prod')}}).catch(()=>{})}
+  if($('#tdTg')){const ym0=today.slice(0,7),ymD=(D.psAsOf||D.asOf||today).slice(0,7);
+    Promise.all([tgLoad(ym0),ym0!==ymD?tgLoad(ymD):null]).then(([A,B])=>{const b=$('#tdTg');if(!b||S.tab!=='today')return;
+      let R=A,ym=ym0;if(!A.list.some(x=>x.m===id)&&B&&B.list.some(x=>x.m===id)){R=B;ym=ymD}
+      const L=R.list.filter(x=>x.m===id);if(!L.length){b.innerHTML='';return}
+      const sold=tgSold(ym),dy=tgDays(ym),pace=dy.tot?dy.el/dy.tot*100:0;
+      const rows=L.map(x=>{const s2=sold[id+'|'+x.p]||0,pc=s2/x.q*100;return {...x,s:s2,pc,rem:Math.max(0,x.q-s2)}}).sort((a,b2)=>(a.pc>=100)-(b2.pc>=100)||a.pc-b2.pc);
+      const miss=rows.filter(r=>r.pc<100),behind=miss.filter(r=>r.pc+0.001<pace);
+      const st=r=>r.pc>=100?'<span class="up">✅ ครบเป้า</span>':r.pc+0.001>=pace?'<span class="up">🟢 ทันแผน</span>':`<span class="down">🔴 ช้ากว่าแผน</span>`;
+      b.innerHTML=`<div class="panel" style="margin:14px 0 0;border:2px solid ${miss.length?'color-mix(in srgb,#ff6e6e 45%,var(--line))':'color-mix(in srgb,#0ecb81 45%,var(--line))'}">
+       <h3 style="margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>🎯 TARGET สินค้าของฉัน · ${esc(tgLbl(ym))}</span><button class="btn sm" id="tdTgGo">ดูรายละเอียด ›</button></h3>
+       <div class="hint" style="margin-bottom:8px">${miss.length?`ยังไม่ถึงเป้า <b class="down">${miss.length}</b> จาก ${rows.length} สินค้า${behind.length?` · ช้ากว่าแผน <b class="down">${behind.length}</b> รายการ`:''}`:`<b class="up">🎉 ครบเป้าทุกสินค้าแล้ว!</b>`} · ยอดถึง ${dShort(D.psAsOf||D.asOf||today)} · ผ่านไป ${dy.el}/${dy.tot} วัน · เหลือ ${dy.left} วัน</div>
+       <style>.tdtg td{padding:7px 8px;vertical-align:middle}.tdtg td.r{text-align:right;white-space:nowrap}</style>
+       <div class="tblwrap"><table class="tbl tdtg" data-notbx><thead><tr><th>สินค้า</th><th style="text-align:right">ขายแล้ว / เป้า</th><th>ความคืบหน้า</th><th style="text-align:right">ขาดอีก</th><th style="text-align:right">ต้องขาย/วัน</th><th>สถานะ</th></tr></thead><tbody>
+       ${rows.map(r=>`<tr ${r.pc>=100?'style="opacity:.7"':''}><td style="min-width:180px"><b>${esc(prodName(r.p))}</b></td><td class="r num"><b>${fmt(r.s)}</b> / ${fmt(r.q)}</td><td style="white-space:nowrap">${tgBar(r.pc,110)} <b style="color:${tgCol(r.pc)}">${r.pc.toFixed(0)}%</b></td><td class="r num">${r.rem?'<b>'+fmt(r.rem)+'</b> ชิ้น':'–'}</td><td class="r num">${r.rem&&dy.left?'~'+fmt(Math.ceil(r.rem/dy.left)):'–'}</td><td style="white-space:nowrap">${st(r)}</td></tr>`).join('')}
+       </tbody></table></div></div>`;
+      $('#tdTgGo').onclick=()=>{TG.view='tg';TG.ym=ym;goTab('prod')}}).catch(()=>{})}
   if(tdMgr()){tdTeamBind();if(!TD.team||Date.now()-TD.teamAt>120000){const tk=(TD.ttk=(TD.ttk||0)+1);api('teamPulse',{}).then(r=>{if(tk!==TD.ttk)return;TD.team=r;TD.teamAt=Date.now();const b=$('#tdTeam');if(b&&S.tab==='today'){b.innerHTML=tdTeamHTML(r);tdTeamBind()}}).catch(e=>{const b=$('#tdTeam');if(b)b.innerHTML=`<div class="hint">โหลดข้อมูลลูกทีมไม่สำเร็จ: ${esc(e.message)}</div>`})}}
   const pb=$('#tdProf');if(pb){   // 📇 โปรไฟล์ของฉัน (การ์ดเดียวกับเมนู PROFILE)
     const draw=()=>{if(!$('#tdProf'))return;try{$('#tdProf').innerHTML=profileInner(TD.prof);bindProfile(TD.prof,()=>{TD.profAt=0;renderToday()})}catch(e){$('#tdProf').innerHTML=''}};
