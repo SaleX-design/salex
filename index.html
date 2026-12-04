@@ -4725,7 +4725,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-12-02.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-12-04.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
@@ -5432,10 +5432,10 @@ async function doFlush(){
 function doReqCard(r){
   const d=DO.d,nm=i=>esc((d.M[i]||{}).nick||i),me=d.me,sw=r.kind==='swap';
   const what=sw?`<b>${nm(r.m)}</b> ขอแลกวันหยุดกับ <b>${nm(r.w)}</b>: ${nm(r.m)} หยุด <b>${doD(r.b)}</b> แทน · ${nm(r.w)} หยุด <b>${doD(r.a)}</b> แทน`:r.kind==='move'?`<b>${nm(r.m)}</b> ขอย้ายวันหยุด <b>${doD(r.a)}</b> → <b>${doD(r.b)}</b>${r.reason?` — “${esc(r.reason)}”`:''}`:r.kind==='bump'?`วันหยุด <b>${doD(r.a)}</b> ของ <b>${nm(r.m)}</b> ถูกแทนที่โดย <b>${nm(r.w)}</b> (อันดับคิวสูงกว่า)`:`<b>${nm(r.m)}</b> ขอวันหยุดพิเศษ <b>${doD(r.a)}</b>${r.reason?` — “${esc(r.reason)}”`:''}`;
-  const st={peer:['⏳ รอเพื่อนตอบ','var(--flat)'],pending:['⏳ รอหัวหน้าอนุมัติ','var(--flat)'],approved:['✅ สำเร็จ','var(--up)'],rejected:['❌ ไม่สำเร็จ','var(--down)'],cancelled:['⚪ ยกเลิก','var(--mute)']}[r.st]||[r.st,'var(--mute)'];
+  const st={peer:['⏳ รอเพื่อนตอบ','var(--flat)'],pending:[sw?'⏳ เพื่อนตกลงแล้ว — รอแอดมินอนุมัติ':'⏳ รอหัวหน้าอนุมัติ','var(--flat)'],approved:['✅ สำเร็จ','var(--up)'],rejected:['❌ ไม่สำเร็จ','var(--down)'],cancelled:['⚪ ยกเลิก','var(--mute)']}[r.st]||[r.st,'var(--mute)'];
   let b='';
   if(r.st==='peer'&&r.w===me)b=`<button class="btn sm primary" data-dqa="${esc(r.id)}|accept">👍 ตกลงแลก</button><button class="btn sm" data-dqa="${esc(r.id)}|reject">ไม่ตกลง</button>`;
-  else if(r.st==='pending'&&r.m!==me&&doCan(r.team))b=`<button class="btn sm primary" data-dqa="${esc(r.id)}|approve">✅ อนุมัติ</button><button class="btn sm" data-dqa="${esc(r.id)}|reject">ไม่อนุมัติ</button>`;
+  else if(r.st==='pending'&&r.m!==me&&(sw?d.isAdmin:doCan(r.team)))b=`<button class="btn sm primary" data-dqa="${esc(r.id)}|approve">✅ อนุมัติ</button><button class="btn sm" data-dqa="${esc(r.id)}|reject">ไม่อนุมัติ</button>`;
   else if((r.st==='peer'||r.st==='pending')&&r.m===me)b=`<button class="btn sm" data-dqa="${esc(r.id)}|cancel">ยกเลิกคำขอ</button>`;
   if(r.kind==='bump')st[0]='⚠️ ต้องเลือกวันใหม่';
   return `<div class="wfnote" style="--c:${st[1]}"><div>${sw?'🔁':r.kind==='move'?'📅':r.kind==='bump'?'⚠️':'🙏'} ${what}<div class="hint" style="color:${st[1]}">${st[0]}${r.note?' · '+esc(r.note):''}</div></div><span style="display:flex;gap:6px;flex-wrap:wrap">${b}</span></div>`;
@@ -5490,7 +5490,7 @@ function doDraw(){
 }
 async function doReqAct(id,act,btn){
   if(act==='cancel'&&!confirm('ยกเลิกคำขอนี้?'))return;btn.disabled=true;
-  try{await api('doReqAct',{id,act});toast({accept:'🔁 แลกวันหยุดเรียบร้อย — มีผลทันที',approve:'✅ อนุมัติแล้ว',reject:'บันทึกแล้ว',cancel:'ยกเลิกคำขอแล้ว'}[act]||'บันทึกแล้ว');refreshInboxSoon()}
+  try{await api('doReqAct',{id,act});toast({accept:'👍 ตกลงแลกแล้ว — ส่งให้แอดมินอนุมัติ (วันหยุดจะสลับเมื่อแอดมินอนุมัติ)',approve:'✅ อนุมัติแล้ว',reject:'บันทึกแล้ว',cancel:'ยกเลิกคำขอแล้ว'}[act]||'บันทึกแล้ว');refreshInboxSoon()}
   catch(e){toast('⚠️ '+esc(e.message))}
   try{await doLoad()}catch(e){}doDraw();
 }
@@ -5498,7 +5498,7 @@ function doSwapM(){
   const d=DO.d,me=d.me,team=d.M[me].team,days=doDays(d.month),mine=days.filter(k=>k>d.today&&doIsOff(me,k));
   if(!mine.length)return toast('เดือนนี้คุณยังไม่มีวันหยุดที่จะเอาไปแลก (ต้องเป็นวันตั้งแต่พรุ่งนี้)');
   const fr=d.members.filter(a=>a[2]===team&&a[0]!==me),ok=(a,w)=>days.filter(k=>k>d.today&&doIsOff(w,k)&&!doIsOff(me,k)&&!doIsOff(w,a));
-  openModal(`<h3>🔁 แลกวันหยุดกับเพื่อน</h3><div class="hint">เพื่อนกด “ตกลง” เมื่อไหร่ มีผลทันที ไม่ต้องรอหัวหน้าอนุมัติ (หัวหน้าเห็นในตาราง)</div>
+  openModal(`<h3>🔁 แลกวันหยุดกับเพื่อน</h3><div class="hint">ขั้นตอน: ① คุณส่งคำขอ → ② เพื่อนกด “ตกลง” → ③ <b>แอดมินอนุมัติ</b> แล้ววันหยุดจึงสลับกัน · ต้องเป็นเพื่อนในทีมเดียวกัน</div>
    <div class="fld"><label>① วันหยุดของฉันที่จะให้เพื่อน</label><select id="sw1">${mine.map(k=>`<option value="${k}">${doD(k)} (${WFDOW[U(k).getUTCDay()]})</option>`).join('')}</select></div>
    <div class="fld"><label>② แลกกับใคร</label><select id="sw2"></select></div>
    <div class="fld"><label>③ ขอวันหยุดของเพื่อนวันไหน</label><select id="sw3"></select></div>
@@ -5776,7 +5776,7 @@ async function renderAppr(force){
   if(force||!TD.do||Date.now()-TD.doAt>60000){el.innerHTML='<div class="panel"><div class="empty">⏳ กำลังรวบรวมเรื่องที่รออนุมัติ…</div></div>';TD.doAt=0;await tdDo()}
   const dd=TD.do&&!TD.do.err?TD.do:null;if(dd){DO.d=dd;DO.month=dd.month;DO.cache[dd.month]=dd;doIdx()}
   const inb=D.inbox||[],lv=inb.filter(i=>i.k==='pend'),co=inb.filter(i=>i.k==='coach'&&i.act),sla=inb.filter(i=>i.k==='sla'),sc=inb.filter(i=>i.k==='scaudit'||i.k==='screp');
-  const reqs=dd?dd.reqs.filter(r=>(r.st==='pending'&&r.m!==dd.me&&doCan(r.team))||(r.st==='peer'&&r.w===dd.me)):[],vac=dd?(dd.lvPend||[]):[];
+  const reqs=dd?dd.reqs.filter(r=>(r.st==='pending'&&r.m!==dd.me&&(r.kind==='swap'?dd.isAdmin:doCan(r.team)))||(r.st==='peer'&&r.w===dd.me)):[],vac=dd?(dd.lvPend||[]):[];
   const vacIds=new Set(vac.map(l=>l.id)),lv2=lv.filter(i=>!vacIds.has(i.id)),n=reqs.length+vac.length+lv2.length+co.length+sla.length+sc.length;
   const sec=(t,c,body)=>c?`<h3 style="margin:16px 0 6px">${t} <span class="hint">(${c})</span></h3>${body}`:'';
   const row=i=>`<div class="tdi ${i.tone||''}" data-tdgo="${esc(i.go||'')}"><span>${TDIC[i.k]||'⏰'}</span><div>${esc(i.k==='coach'?i.text.replace(/^\S+\s/,''):i.text)}<small class="hint" style="display:block">${tsTxt(i.ts)}</small></div><b>เปิด ›</b></div>`;
