@@ -592,6 +592,7 @@ body.nohl .hlw::before{content:""}
 .pintro{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px dashed var(--line);font-size:calc(15px*var(--fz,1));line-height:1.55}
 .pmini .pit{font-size:calc(14px*var(--fz,1));padding:6px 8px}.pmini .pbh{font-size:calc(15px*var(--fz,1));margin-bottom:6px}.pmini .pbx{padding:8px 10px}
 .pth{width:54px;height:54px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;background:var(--panel2)}.pth.on{border-color:var(--blue)}
+.gcFull{width:100%}.gcFull th,.gcFull td{padding:6px 8px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4485,7 +4486,7 @@ function renderGcmp(){
     ${segB('gcMet',[['all','ทั้ง 3'],['amount','ยอดขาย'],['point','POINT'],['sub','SUB']],GC.met)}
     <span class="hint">${note?'📏 '+note+' · ':''}กรองทีมได้จากตัวเลือกทีมด้านบน</span></div>
    <div class="wfk">${mets.map(met=>{const t=tot[met],d=t.a-t.b,p=pc(t.a,t.b);return `<div style="--c:${d>0?'var(--up)':d<0?'var(--down)':'var(--flat)'}"><small>${NM[met]} รวม</small><b>${F[met](t.a)}</b><i style="display:block">เดิม ${F[met](t.b)} → <span class="${d>0?'up':d<0?'down':'flat'}" style="font-weight:700">${sg(d)}${F[met](d)}${p==null?' (ใหม่)':' · '+sg(p)+p.toFixed(1)+'%'}</span></i><i style="display:block">ดีขึ้น <span class="up" style="font-weight:700">${t.up}</span> · ลดลง <span class="down" style="font-weight:700">${t.dn}</span> ${GC.view==='agent'?'คน':'ทีม'}</i></div>`}).join('')}</div>
-   <div class="tblwrap" style="margin-top:8px;max-height:560px;overflow:auto"><table class="tbl"><thead><tr><th>#</th><th>${GC.view==='agent'?'ชื่อ':'ทีม'}</th>${GC.view==='agent'?'<th>ทีม</th>':'<th class="r">Agent</th>'}
+   <div class="tblwrap" style="margin-top:8px;max-height:none;overflow-x:auto;overflow-y:visible"><table class="tbl gcFull"><thead><tr><th>#</th><th>${GC.view==='agent'?'ชื่อ':'ทีม'}</th>${GC.view==='agent'?'<th>ทีม</th>':'<th class="r">Agent</th>'}
     ${mets.map(met=>one?`${SH(met+'.b',esc(gcLbl(GC.b)))}${SH(met+'.a',esc(gcLbl(GC.a)))}${SH(met+'.d','± จำนวน')}${SH(met+'.p','± %')}`:`${SH(met+'.a',NM[met]+' ช่วงนี้')}${SH(met+'.d',NM[met].split(' ')[0]+' ± (จำนวน · %)')}`).join('')}</tr></thead><tbody>
     ${rows.map((r,i)=>`<tr><td class="num hint">${i+1}</td><td style="white-space:nowrap">${GC.view==='agent'?phAv(r.e.id,r.e.name,24)+' ':''}${esc(r.e.name)}</td>${GC.view==='agent'?`<td class="hint">${esc(r.e.team)}</td>`:`<td class="r num">${r.e.n}</td>`}
      ${mets.map(met=>{const x=r[met];if(one){const c=x.d>0?'up':x.d<0?'down':'flat';return `<td class="r num">${x.b==null?'–':F[met](x.b)}</td><td class="r num"><b>${x.a==null?'–':F[met](x.a)}</b></td><td class="r num ${c}">${sg(x.d)}${F[met](x.d)}</td><td class="r num ${c}">${x.p==null?'ใหม่':sg(x.p)+x.p.toFixed(1)+'%'}</td>`}return `<td class="r num">${x.a==null?'–':F[met](x.a)}</td><td class="r num">${dl(met,x.a,x.b)}</td>`}).join('')}</tr>`).join('')||'<tr><td colspan="12" class="empty">ไม่มีข้อมูลในช่วงที่เลือก</td></tr>'}
@@ -4725,7 +4726,7 @@ function prodCtlSync(){
   $('#prodSel').value=S.pf||'all';
   $$('#prodMeas button').forEach(b=>b.classList.toggle('on',b.dataset.q===(S.pmeas||'q')));
 }
-const FE_BUILD='2026-12-04.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
+const FE_BUILD='2026-12-10.1';   // เปลี่ยนเลขนี้ทุกครั้งที่แก้หน้าเว็บ (ต้องตรงกับ BUILD ใน Code.gs ถ้าแก้ทั้งสองฝั่ง)
 function renderVer(){
   const el=$('#verTag');if(!el||!D)return;const be=D.build||'เก่า (ยังไม่ได้อัปเดตหลังบ้าน)',ok=D.build===FE_BUILD;
   el.innerHTML=`SALE X · หน้าเว็บ <b>${esc(FE_BUILD)}</b> · หลังบ้าน <b>${esc(be)}</b>${ok?' ✅':D.isAdmin?` <span style="color:var(--flat)">⚠️ เลขเวอร์ชันไม่ตรงกัน — ตรวจว่าอัปเดตครบทั้งหน้าเว็บและ Apps Script (Deploy เวอร์ชันใหม่) แล้วหรือยัง</span>`:''}`}
